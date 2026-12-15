@@ -4,4 +4,4 @@ An iPhone app that puts a push between you and the apps that eat your time. You 
 
 - Design and data flow: [docs/architecture.md](docs/architecture.md)
 - Test the rule: `swift test`
-- Build: open `LockIn.xcodeproj` in Xcode 27, pick your iPhone, run
+- Build: open `LockIn.xcodeproj` in Xcode 27 and run, or `scripts/ship.sh <device UDID>`
