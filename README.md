@@ -1,5 +1,7 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+# LOCK-IN
 
-# app-blocker
+An iPhone app that puts a push between you and the apps that eat your time. You can still have 15 minutes, but it asks first. At night it locks them for good until Sleep Focus ends.
 
-Created in [T3 Code](https://t3.codes).
+- Design and data flow: [docs/architecture.md](docs/architecture.md)
+- Test the rule: `swift test`
+- Build: open `LockIn.xcodeproj` in Xcode 27, pick your iPhone, run
