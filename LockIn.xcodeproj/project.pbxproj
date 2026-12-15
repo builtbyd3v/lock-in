@@ -67,6 +67,8 @@
 		2929D8BC0CA11EC77EAF5AA0 = {isa = XCConfigurationList; buildConfigurations = (6A1E0B3BF35762417C1F5435, 8E0C51726BED231FB79E8407,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		76D203F8EA4903DF113D33B5 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
 			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+			INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 			INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -75,6 +77,8 @@
 		}; name = Debug; };
 		321935AD9CEA3C363266D4F9 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
 			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+			INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 			INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
