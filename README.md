@@ -14,7 +14,7 @@ Open TikTok and LOCK-IN gets there first. It tells you to do five push-ups, read
 
 Full lockouts are easy to resent and easy to switch off. LOCK-IN leaves the door open and puts a better idea in front of it.
 
-Everything stays on the phone: no account, no server, no analytics, no third-party packages.
+Everything stays on the phone: no account, no server, no analytics, no third-party packages. [Privacy policy](docs/privacy.md).
 
 ## One rule runs it
 
