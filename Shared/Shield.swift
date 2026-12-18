@@ -2,10 +2,11 @@ import DeviceActivity
 import FamilyControls
 import Foundation
 import ManagedSettings
+#if canImport(WidgetKit)
+import WidgetKit
+#endif
 
 extension Store {
-    static let shared = Store(defaults: UserDefaults(suiteName: "group.com.builtbyd3v.lockin")!)
-
     var selection: FamilyActivitySelection {
         get {
             defaults.data(forKey: "selection")
@@ -22,9 +23,31 @@ extension Store {
         settings.shield.applications = blocked && !picked.applicationTokens.isEmpty ? picked.applicationTokens : nil
         settings.shield.applicationCategories = blocked && !picked.categoryTokens.isEmpty ? .specific(picked.categoryTokens) : nil
         settings.shield.webDomains = blocked && !picked.webDomainTokens.isEmpty ? picked.webDomainTokens : nil
+        reloadWidgets()
     }
 
-    /// Sets the timer before opening anything: no timer, no unlock.
+    func reloadWidgets() {
+        #if canImport(WidgetKit)
+        WidgetCenter.shared.reloadAllTimelines()
+        #endif
+    }
+
+    /// Wakes the monitor when the high-risk window starts and ends.
+    /// iOS refuses windows under 15 minutes. Those still hold through `phase(at:)`, at the next wake-up.
+    func syncHighRiskSchedule() {
+        let center = DeviceActivityCenter()
+        let start = highRiskStartMinute, end = highRiskEndMinute
+        let schedule = DeviceActivitySchedule(
+            intervalStart: DateComponents(hour: start / 60, minute: start % 60),
+            intervalEnd: DateComponents(hour: end / 60, minute: end % 60),
+            repeats: true
+        )
+        guard highRiskEnabled, start != end,
+              (try? center.startMonitoring(.highRisk, during: schedule)) != nil
+        else { return center.stopMonitoring([.highRisk]) }
+    }
+
+    /// Only the gate can open. No timer, no unlock: the shields stay up until iOS accepts the timer.
     func unlock(now: Date = .now) throws {
         guard phase(at: now) == .gate else { return }
         let end = now.addingTimeInterval(Self.unlockLength)
@@ -35,8 +58,12 @@ extension Store {
             intervalEnd: Calendar.current.dateComponents(parts, from: end),
             repeats: false
         )
-        try DeviceActivityCenter().startMonitoring(.session, during: schedule)
+        // Written first, because starting the timer wakes the monitor and it reads this.
         openUntil = end
+        do { try DeviceActivityCenter().startMonitoring(.session, during: schedule) } catch {
+            openUntil = nil
+            throw error
+        }
         sync()
     }
 
@@ -49,4 +76,5 @@ extension Store {
 
 extension DeviceActivityName {
     static let session = Self("session")
+    static let highRisk = Self("highRisk")
 }

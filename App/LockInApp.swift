@@ -8,11 +8,16 @@ struct LockInApp: App {
     }
 }
 
+/// Where you are inside the gate. Every other phase has one fixed page.
+private enum FlowState {
+    case home, pushups(target: Int), flip(reps: Int), banked(reps: Int), resist
+}
+
 struct RootView: View {
     private let store = Store.shared
     @ObservedObject private var auth = AuthorizationCenter.shared
     @Environment(\.scenePhase) private var scenePhase
-    @State private var screen: Screen?
+    @State private var flow = FlowState.home
     @State private var settingsOpen = false
     @State private var problem: String?
     /// Bumped after every change to the store, so the body reads it again.
@@ -22,17 +27,24 @@ struct RootView: View {
         TimelineView(.periodic(from: .now, by: 1)) { clock in
             let _ = revision
             page(at: clock.date)
+                .onChange(of: store.phase(at: clock.date)) { _, phase in
+                    if phase != .gate { flow = .home }
+                    refresh()
+                }
         }
         .statusBarHidden(false)
-        .sheet(isPresented: $settingsOpen, onDismiss: refresh) { SettingsView() }
+        .sheet(isPresented: $settingsOpen, onDismiss: refreshAll) { SettingsView() }
         .alert("That didn’t work", isPresented: .constant(problem != nil)) {
             Button("OK") { problem = nil }
         } message: { Text(problem ?? "") }
         .onChange(of: scenePhase, initial: true) { _, phase in
             guard phase == .active else { return }
-            if let next = store.takeNextScreen() { screen = next }
             store.endSessionIfDue()
-            refresh()
+            if let next = store.takeNextScreen(), store.phase() == .gate {
+                settingsOpen = false
+                flow = next == .pushups ? .pushups(target: reps) : .resist
+            }
+            refreshAll()
         }
     }
 
@@ -54,38 +66,64 @@ struct RootView: View {
             case .night:
                 Page(id: "night", back: Palette.night, ink: Palette.ash, lines: ["GOOD", "NIGHT"], motion: .sleep,
                      note: "Locked until you turn Sleep off.") { EmptyView() }
+            case .highRiskWindow:
+                Page(id: "highRisk", back: Palette.night, ink: Palette.ash, lines: ["HARD", "LOCK"],
+                     note: "High-risk window until \(store.formattedMinute(store.highRiskEndMinute)). No unlocks.") { EmptyView() }
+                    .settingsGear(Palette.ash) { settingsOpen = true }
+            case .dailyCapReached:
+                Page(id: "cap", back: Palette.night, ink: Palette.ash, lines: ["DONE", "TODAY"],
+                     note: "\(Store.dailyUnlockCap) of \(Store.dailyUnlockCap) unlocks used. Resets at midnight.") {
+                    StatsCard(store: store, fill: Color(Palette.bone).opacity(0.1), claim: claim)
+                }
+                .settingsGear(Palette.ash) { settingsOpen = true }
             case .open:
                 Page(id: "open", back: Palette.bone, lines: ["OPEN", countdown(at: now)],
-                     note: "Go back with the link at the top left. The gate returns at zero.") {
-                    Button("Done early") { store.lockNow(); win() }
+                     note: "Go back with the link at the top left. Re-locks at zero.") {
+                    Button("Lock now") { store.lockNow(); refresh() }
                         .buttonStyle(PillStyle(fill: Color(Palette.ink), text: Color(Palette.bone)))
                 }
             case .gate:
-                gate(at: now)
+                gate
             }
         }
     }
 
-    @ViewBuilder private func gate(at now: Date) -> some View {
-        switch screen {
-        case .win:
-            Page(id: "win\(store.wins())", back: Palette.lime, lines: ["WIN", "NO. \(store.wins())"], motion: .hop,
-                 note: "Nice. Now put the phone down.") {
-                Button("Close") { screen = nil }
+    @ViewBuilder private var gate: some View {
+        switch flow {
+        case .home:
+            Page(id: "home", back: Palette.red, lines: bigLines("DO \(reps) PUSH-UPS"), motion: .reps(3)) {
+                StatsCard(store: store, fill: Color(Palette.ink).opacity(0.88), claim: claim)
+                    .padding(.bottom, 8)
+                Button("Do \(reps) push-ups") { flow = .pushups(target: reps) }
                     .buttonStyle(PillStyle(fill: Color(Palette.ink), text: Color(Palette.bone)))
             }
-        case .still:
-            Page(id: "still", back: Palette.red, lines: ["STILL", "WANT", "IT?"], motion: .lean,
-                 note: "Try two minutes of work.") {
-                Button("Fine, I’ll do it", action: win)
+            .settingsGear(Palette.ink) { settingsOpen = true }
+        case .pushups(let target):
+            PushUpGateView(target: target, onCancel: { flow = .home }, onComplete: { flow = .flip(reps: $0) })
+        case .flip(let reps):
+            Page(id: "flip", back: Palette.lime, lines: ["\(reps) DONE", "STILL", "WANT IT?"], motion: .hop,
+                 note: "Heart rate is up. Bank it for +\(Store.bankJarReward) to \(store.rewardName), or spend 1 of \(store.unlocksRemaining()) unlocks today.") {
+                Button("Bank it (+\(Store.bankJarReward) Jar)") { bank(reps: reps) }
                     .buttonStyle(PillStyle(fill: Color(Palette.ink), text: Color(Palette.bone)))
-                Button("Unlock 15 min", action: unlock)
+                Button("Spend 15 min (0 Jar)") { unlockAfterPushUps(reps: reps) }
                     .buttonStyle(PillStyle(fill: nil, text: Color(Palette.ink)))
             }
-        case nil:
-            HomePage(push: store.push(), wins: store.wins(), settings: { settingsOpen = true }, done: win) { screen = .still }
+        case .banked:
+            Page(id: "banked", back: Palette.lime, lines: ["BANKED", "+\(Store.bankJarReward) JAR"], motion: .hop,
+                 note: "\(store.jarProgress)/\(store.rewardTarget) toward \(store.rewardName). Put the phone down.") {
+                Button("Done") { flow = .home }
+                    .buttonStyle(PillStyle(fill: Color(Palette.ink), text: Color(Palette.bone)))
+            }
+        case .resist:
+            Page(id: "resist", back: Palette.bone, lines: ["NICE", "SKIP"], motion: .hop,
+                 note: "Want +\(Store.bankJarReward) to \(store.rewardName)? Earn it with \(reps) push-ups.") {
+                Button("Done") { flow = .home }
+                    .buttonStyle(PillStyle(fill: Color(Palette.ink), text: Color(Palette.bone)))
+            }
         }
     }
+
+    private var reps: Int { store.requiredReps() ?? 10 }
 
     private func countdown(at now: Date) -> String {
         let left = max(0, Int((store.openUntil ?? now).timeIntervalSince(now).rounded(.up)))
@@ -97,16 +135,31 @@ struct RootView: View {
         revision += 1
     }
 
-    private func win() {
-        store.addWin()
-        screen = .win
+    private func refreshAll() {
+        store.syncHighRiskSchedule()
         refresh()
     }
 
-    private func unlock() {
+    private func claim() {
+        store.claimReward()
+        refresh()
+    }
+
+    private func bank(reps: Int) {
+        store.recordVerifiedBank(reps: reps)
+        flow = .banked(reps: reps)
+        refresh()
+    }
+
+    /// Opens first and charges second, so a failed timer never costs an unlock.
+    private func unlockAfterPushUps(reps: Int) {
         do {
             try store.unlock()
-            screen = nil
+            // `unlock` does nothing when a lock began since the page was drawn, so look before charging.
+            if store.phase() == .open {
+                store.recordVerifiedSpend(reps: reps)
+                flow = .home
+            }
         } catch {
             problem = "iOS did not start the 15 minute timer, so nothing was unlocked. \(error.localizedDescription)"
         }
@@ -129,33 +182,65 @@ extension FamilyActivitySelection {
     var isEmpty: Bool { applicationTokens.isEmpty && categoryTokens.isEmpty && webDomainTokens.isEmpty }
 }
 
-/// Holds one push still while it is on screen, instead of swapping it every minute.
-private struct HomePage: View {
-    @State var push: String
-    let wins: Int
-    let settings: () -> Void
-    let done: () -> Void
-    let wantIt: () -> Void
-
-    var body: some View {
-        Page(id: "home", back: Palette.red, lines: bigLines(push), motion: isExercise ? .reps(5) : .hop,
-             note: wins == 0 ? "No wins yet today." : "\(wins) \(wins == 1 ? "win" : "wins") today.") {
-            Button("I’ll do it", action: done)
-                .buttonStyle(PillStyle(fill: Color(Palette.ink), text: Color(Palette.bone)))
-            Button("I still want it", action: wantIt)
-                .buttonStyle(PillStyle(fill: nil, text: Color(Palette.ink)))
-        }
-        .overlay(alignment: .topTrailing) {
-            Button("Settings", systemImage: "gearshape.fill", action: settings)
+private extension View {
+    func settingsGear(_ ink: UIColor, action: @escaping () -> Void) -> some View {
+        overlay(alignment: .topTrailing) {
+            Button("Settings", systemImage: "gearshape.fill", action: action)
                 .labelStyle(.iconOnly)
                 .font(.system(size: 20, weight: .semibold))
-                .foregroundStyle(Color(Palette.ink))
+                .foregroundStyle(Color(ink))
                 .frame(width: 60, height: 44)
         }
     }
+}
 
-    private var isExercise: Bool {
-        ["push-up", "squat"].contains { push.localizedCaseInsensitiveContains($0) }
+/// The reward jar and three real numbers.
+private struct StatsCard: View {
+    let store: Store
+    let fill: Color
+    let claim: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text(store.rewardName).lineLimit(1)
+                    Spacer()
+                    Text("\(store.jarProgress)/\(store.rewardTarget)").monospacedDigit()
+                }
+                .font(.system(size: 17, weight: .semibold))
+                JarBar(fraction: store.jarFraction)
+            }
+            if store.isRewardReady {
+                Button("Claim \(store.rewardName)!", action: claim)
+                    .buttonStyle(PillStyle(fill: Color(Palette.lime), text: Color(Palette.ink)))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+            }
+            HStack(alignment: .top) {
+                stat("\(store.unlocksRemaining())/\(Store.dailyUnlockCap)", "Unlocks")
+                stat("\(store.totalPushUps)", "Push-ups")
+                stat(saved, "Saved")
+            }
+        }
+        .foregroundStyle(Color(Palette.bone))
+        .padding(18)
+        .background(fill, in: .rect(cornerRadius: 24))
+        .sensoryFeedback(.success, trigger: store.rewardsClaimed)
+    }
+
+    private func stat(_ value: String, _ label: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(value).font(Font(BigLayout.font(30))).lineLimit(1).minimumScaleFactor(0.6)
+            Text(label).font(.system(size: 13, weight: .medium)).opacity(0.75)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var saved: String {
+        let hours = store.totalHoursSaved
+        return hours < 1 ? "\(Int(hours * 60))m" : String(format: "%.1fh", hours)
     }
 }
 
@@ -165,13 +250,13 @@ struct Page<Actions: View>: View {
     var ink: UIColor = Palette.ink
     let lines: [String]
     var motion: Motion = .still
-    let note: String
+    var note: String?
     @ViewBuilder let actions: Actions
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
             BigType(lines: lines, motion: motion).id(id)
-            Text(note).font(.system(size: 19, weight: .medium))
+            if let note { Text(note).font(.system(size: 19, weight: .medium)) }
             VStack(spacing: 6) { actions }
         }
         .foregroundStyle(Color(ink))
