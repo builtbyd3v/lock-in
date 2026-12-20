@@ -58,16 +58,6 @@ struct StoreTests {
         #expect(store.takeNextScreen() == nil)
     }
 
-    @Test func emptyPushListFallsBackToDefaults() {
-        store.pushes = ["  ", ""]
-        #expect(Store.defaultPushes.contains(store.push(at: now)))
-    }
-
-    @Test func pushChangesWithTime() {
-        store.pushes = ["a", "b"]
-        #expect(store.push(at: now) != store.push(at: now.addingTimeInterval(60)))
-    }
-
     // MARK: Ladder and phases
 
     var cal: Calendar {

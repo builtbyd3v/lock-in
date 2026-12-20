@@ -14,10 +14,6 @@ struct Store {
     static let bankJarReward = 2
     static let defaultHighRiskStartMinute = 23 * 60
     static let defaultHighRiskEndMinute = 8 * 60
-    static let defaultPushes = [
-        "Do 5 push-ups", "Finish one task", "Drink water", "Read one page", "Go outside",
-        "Fix one bug", "Do 10 squats", "Learn one thing", "Text a friend", "Ship one thing",
-    ]
 
     let defaults: UserDefaults
 
@@ -197,20 +193,6 @@ struct Store {
                                   matchingPolicy: .nextTime)
             }
             .min()
-    }
-
-    // MARK: Pushes
-
-    var pushes: [String] {
-        get { defaults.stringArray(forKey: "pushes") ?? Self.defaultPushes }
-        nonmutating set { defaults.set(newValue, forKey: "pushes") }
-    }
-
-    /// Picked by the clock, so the block screen and the app agree without writing anything.
-    func push(at now: Date = .now) -> String {
-        let usable = pushes.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
-        let list = usable.isEmpty ? Self.defaultPushes : usable
-        return list[Int(now.timeIntervalSince1970 / 60) % list.count]
     }
 
     // MARK: Hand-off from the block screen
