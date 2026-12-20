@@ -4,6 +4,11 @@
 	classes = {};
 	objectVersion = 77;
 	objects = {
+		1A2B3C4D5E6F708192A3B4C1 /* Widgets */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Widgets; sourceTree = "<group>"; };
+		1A2B3C4D5E6F708192A3B4C2 /* Widgets */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Widgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A2B3C4D5E6F708192A3B4C3 /* Widgets.appex */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F708192A3B4C2; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		1A2B3C4D5E6F708192A3B4C4 = {isa = PBXContainerItemProxy; containerPortal = 46F86FAA6BBF9AC94A7E4595; proxyType = 1; remoteGlobalIDString = 1A2B3C4D5E6F708192A3B4CC; remoteInfo = Widgets; };
+		1A2B3C4D5E6F708192A3B4C5 = {isa = PBXTargetDependency; target = 1A2B3C4D5E6F708192A3B4CC; targetProxy = 1A2B3C4D5E6F708192A3B4C4; };
 		30BAE363BF904CFF4BA52B3A /* App */ = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
 		5624E3F01804C9A0FC687E23 /* Core */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Core; sourceTree = "<group>"; };
 		A01B5CB932856B6168E43F89 /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
@@ -24,21 +29,22 @@
 		7BD764A470934B35FB6680DC /* Monitor.appex */ = {isa = PBXBuildFile; fileRef = FECB100632B97B962BEE969F; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		39E40628AC2057A4D7607DE2 = {isa = PBXContainerItemProxy; containerPortal = 46F86FAA6BBF9AC94A7E4595; proxyType = 1; remoteGlobalIDString = F8895A032E2B99F9B5AFABA7; remoteInfo = Monitor; };
 		26B7370C32583644C3F25795 = {isa = PBXTargetDependency; target = F8895A032E2B99F9B5AFABA7; targetProxy = 39E40628AC2057A4D7607DE2; };
-		86024CAD1E83101D97359D73 /* Products */ = {isa = PBXGroup; children = (945B16C87E899BCF5F9A6C94, 26F30F2642FAF8CEC67E462D, 5FA3B871C750EF0D1CD1B6FC, FECB100632B97B962BEE969F, 944DFD20D744458A4D18EC4C,); name = Products; sourceTree = "<group>"; };
-		FAD58DE7366495DB4650CFEF = {isa = PBXGroup; children = (30BAE363BF904CFF4BA52B3A, 5624E3F01804C9A0FC687E23, A01B5CB932856B6168E43F89, 7E425E52AFCC6E8C86D9B813, 0B1CB8951EDF401E276ADF52, B9F73B0F808F930A4C9FEC67, 49A89AFC6BB522165ACCABBE, 2245023265AE4CF87D02C8B6, 86024CAD1E83101D97359D73,); sourceTree = "<group>"; };
-		269605D45C104F12CBCDC8FB = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (91556C95E713044783011251, 2ED978353915B5192F1139BF, 7BD764A470934B35FB6680DC,); name = "Embed Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		86024CAD1E83101D97359D73 /* Products */ = {isa = PBXGroup; children = (945B16C87E899BCF5F9A6C94, 26F30F2642FAF8CEC67E462D, 5FA3B871C750EF0D1CD1B6FC, FECB100632B97B962BEE969F, 944DFD20D744458A4D18EC4C, 1A2B3C4D5E6F708192A3B4C2,); name = Products; sourceTree = "<group>"; };
+		FAD58DE7366495DB4650CFEF = {isa = PBXGroup; children = (30BAE363BF904CFF4BA52B3A, 5624E3F01804C9A0FC687E23, A01B5CB932856B6168E43F89, 7E425E52AFCC6E8C86D9B813, 0B1CB8951EDF401E276ADF52, B9F73B0F808F930A4C9FEC67, 49A89AFC6BB522165ACCABBE, 1A2B3C4D5E6F708192A3B4C1, 2245023265AE4CF87D02C8B6, 86024CAD1E83101D97359D73,); sourceTree = "<group>"; };
+		269605D45C104F12CBCDC8FB = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (91556C95E713044783011251, 2ED978353915B5192F1139BF, 7BD764A470934B35FB6680DC, 1A2B3C4D5E6F708192A3B4C3,); name = "Embed Extensions"; runOnlyForDeploymentPostprocessing = 0; };
 		6A1E0B3BF35762417C1F5435 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
 			CLANG_ENABLE_MODULES = YES;
 			CODE_SIGN_ENTITLEMENTS = Config/LockIn.entitlements;
 			CODE_SIGN_STYLE = Automatic;
-			CURRENT_PROJECT_VERSION = 1;
+			CURRENT_PROJECT_VERSION = 2;
 			DEBUG_INFORMATION_FORMAT = dwarf;
 			DEVELOPMENT_TEAM = 6NXLW84FWQ;
 			ENABLE_USER_SCRIPT_SANDBOXING = YES;
 			GENERATE_INFOPLIST_FILE = YES;
 			INFOPLIST_KEY_CFBundleDisplayName = "LOCK-IN";
+			INFOPLIST_KEY_NSCameraUsageDescription = "LOCK-IN uses the front camera on-device to count push-ups before unlocking apps. No video is saved or sent.";
 			IPHONEOS_DEPLOYMENT_TARGET = 26.5;
-			MARKETING_VERSION = 1.0;
+			MARKETING_VERSION = 2.0;
 			ONLY_ACTIVE_ARCH = YES;
 			PRODUCT_NAME = "$(TARGET_NAME)";
 			SDKROOT = iphoneos;
@@ -51,13 +57,14 @@
 			CLANG_ENABLE_MODULES = YES;
 			CODE_SIGN_ENTITLEMENTS = Config/LockIn.entitlements;
 			CODE_SIGN_STYLE = Automatic;
-			CURRENT_PROJECT_VERSION = 1;
+			CURRENT_PROJECT_VERSION = 2;
 			DEVELOPMENT_TEAM = 6NXLW84FWQ;
 			ENABLE_USER_SCRIPT_SANDBOXING = YES;
 			GENERATE_INFOPLIST_FILE = YES;
 			INFOPLIST_KEY_CFBundleDisplayName = "LOCK-IN";
+			INFOPLIST_KEY_NSCameraUsageDescription = "LOCK-IN uses the front camera on-device to count push-ups before unlocking apps. No video is saved or sent.";
 			IPHONEOS_DEPLOYMENT_TARGET = 26.5;
-			MARKETING_VERSION = 1.0;
+			MARKETING_VERSION = 2.0;
 			PRODUCT_NAME = "$(TARGET_NAME)";
 			SDKROOT = iphoneos;
 			SWIFT_COMPILATION_MODE = wholemodule;
@@ -89,7 +96,7 @@
 		EE38B65AC8CD2589194CDEDB = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		7098E72DF6B2768E315047AF = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		6221FE5E708FFA9FE54413FF = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		BAD06CE7397FB8CA8B3376C2 /* LockIn */ = {isa = PBXNativeTarget; buildConfigurationList = C5F806F226DE3639EA5453BB; buildPhases = (EE38B65AC8CD2589194CDEDB, 7098E72DF6B2768E315047AF, 6221FE5E708FFA9FE54413FF, 269605D45C104F12CBCDC8FB, 61372493DB3C16437D96C951,); buildRules = (); dependencies = (9A8B92701727445B966026F7, FBA423535A3BBA2770A3E02F, 26B7370C32583644C3F25795, F4B7C47D6D81108848A1F3F5,); fileSystemSynchronizedGroups = (30BAE363BF904CFF4BA52B3A, 5624E3F01804C9A0FC687E23, A01B5CB932856B6168E43F89,); name = LockIn; productName = LockIn; productReference = 945B16C87E899BCF5F9A6C94; productType = "com.apple.product-type.application"; };
+		BAD06CE7397FB8CA8B3376C2 /* LockIn */ = {isa = PBXNativeTarget; buildConfigurationList = C5F806F226DE3639EA5453BB; buildPhases = (EE38B65AC8CD2589194CDEDB, 7098E72DF6B2768E315047AF, 6221FE5E708FFA9FE54413FF, 269605D45C104F12CBCDC8FB, 61372493DB3C16437D96C951,); buildRules = (); dependencies = (9A8B92701727445B966026F7, FBA423535A3BBA2770A3E02F, 26B7370C32583644C3F25795, F4B7C47D6D81108848A1F3F5, 1A2B3C4D5E6F708192A3B4C5,); fileSystemSynchronizedGroups = (30BAE363BF904CFF4BA52B3A, 5624E3F01804C9A0FC687E23, A01B5CB932856B6168E43F89,); name = LockIn; productName = LockIn; productReference = 945B16C87E899BCF5F9A6C94; productType = "com.apple.product-type.application"; };
 		D8C4251734555162AED47918 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
 			APPLICATION_EXTENSION_API_ONLY = YES;
 			INFOPLIST_FILE = Config/ShieldLook.plist;
@@ -147,7 +154,7 @@
 		1E6B64D2A52FCABEF8D2136B = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		6DA7494E3EDCDA9A2B8DD4B9 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		F8895A032E2B99F9B5AFABA7 /* Monitor */ = {isa = PBXNativeTarget; buildConfigurationList = 98216EF892CCC62C169CED12; buildPhases = (52B5A5BEA4076B94F1EF292A, 1E6B64D2A52FCABEF8D2136B, 6DA7494E3EDCDA9A2B8DD4B9,); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (B9F73B0F808F930A4C9FEC67, 5624E3F01804C9A0FC687E23, A01B5CB932856B6168E43F89,); name = Monitor; productName = Monitor; productReference = FECB100632B97B962BEE969F; productType = "com.apple.product-type.app-extension"; };
-		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2700; }; buildConfigurationList = 2929D8BC0CA11EC77EAF5AA0; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = FAD58DE7366495DB4650CFEF; minimizedProjectReferenceProxies = 1; preferredProjectObjectVersion = 77; productRefGroup = 86024CAD1E83101D97359D73; projectDirPath = ""; projectRoot = ""; targets = (BAD06CE7397FB8CA8B3376C2, 03B53D7B90ACC25C790419C6, B33329731D2258ED0685E267, F8895A032E2B99F9B5AFABA7, FB1587AEE93797E2D0044EF0,); };
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2700; }; buildConfigurationList = 2929D8BC0CA11EC77EAF5AA0; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = FAD58DE7366495DB4650CFEF; minimizedProjectReferenceProxies = 1; preferredProjectObjectVersion = 77; productRefGroup = 86024CAD1E83101D97359D73; projectDirPath = ""; projectRoot = ""; targets = (BAD06CE7397FB8CA8B3376C2, 03B53D7B90ACC25C790419C6, B33329731D2258ED0685E267, F8895A032E2B99F9B5AFABA7, FB1587AEE93797E2D0044EF0, 1A2B3C4D5E6F708192A3B4CC,); };
 		49A89AFC6BB522165ACCABBE /* NightFilter */ = {isa = PBXFileSystemSynchronizedRootGroup; path = NightFilter; sourceTree = "<group>"; };
 		944DFD20D744458A4D18EC4C /* NightFilter */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = NightFilter.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B2AA1C29ADF0158B8E6BD14A /* NightFilter.appex */ = {isa = PBXBuildFile; fileRef = 944DFD20D744458A4D18EC4C; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -173,6 +180,27 @@
 		75B96A9B12AD7F4F320672C5 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		FB1587AEE93797E2D0044EF0 /* NightFilter */ = {isa = PBXNativeTarget; buildConfigurationList = B23022979EDC894976820F97; buildPhases = (C4AC819D3E53B6B5D0CC753C, 940E40D63C035ED1B6F4111F, 75B96A9B12AD7F4F320672C5,); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (49A89AFC6BB522165ACCABBE, 5624E3F01804C9A0FC687E23, A01B5CB932856B6168E43F89,); name = NightFilter; productName = NightFilter; productReference = 944DFD20D744458A4D18EC4C; productType = "com.apple.product-type.extensionkit-extension"; };
 		61372493DB3C16437D96C951 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = "$(EXTENSIONS_FOLDER_PATH)"; dstSubfolderSpec = 16; files = (B2AA1C29ADF0158B8E6BD14A,); name = "Embed ExtensionKit Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		1A2B3C4D5E6F708192A3B4C6 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+			APPLICATION_EXTENSION_API_ONLY = YES;
+			CODE_SIGN_ENTITLEMENTS = Config/Widgets.entitlements;
+			INFOPLIST_FILE = Config/Widgets.plist;
+			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks",);
+			PRODUCT_BUNDLE_IDENTIFIER = com.builtbyd3v.lockin.widgets;
+			SKIP_INSTALL = YES;
+		}; name = Debug; };
+		1A2B3C4D5E6F708192A3B4C7 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+			APPLICATION_EXTENSION_API_ONLY = YES;
+			CODE_SIGN_ENTITLEMENTS = Config/Widgets.entitlements;
+			INFOPLIST_FILE = Config/Widgets.plist;
+			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks",);
+			PRODUCT_BUNDLE_IDENTIFIER = com.builtbyd3v.lockin.widgets;
+			SKIP_INSTALL = YES;
+		}; name = Release; };
+		1A2B3C4D5E6F708192A3B4C8 = {isa = XCConfigurationList; buildConfigurations = (1A2B3C4D5E6F708192A3B4C6, 1A2B3C4D5E6F708192A3B4C7,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		1A2B3C4D5E6F708192A3B4C9 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		1A2B3C4D5E6F708192A3B4CA = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		1A2B3C4D5E6F708192A3B4CB = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		1A2B3C4D5E6F708192A3B4CC /* Widgets */ = {isa = PBXNativeTarget; buildConfigurationList = 1A2B3C4D5E6F708192A3B4C8; buildPhases = (1A2B3C4D5E6F708192A3B4C9, 1A2B3C4D5E6F708192A3B4CA, 1A2B3C4D5E6F708192A3B4CB,); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (1A2B3C4D5E6F708192A3B4C1, 5624E3F01804C9A0FC687E23,); name = Widgets; productName = Widgets; productReference = 1A2B3C4D5E6F708192A3B4C2; productType = "com.apple.product-type.app-extension"; };
 	};
 	rootObject = 46F86FAA6BBF9AC94A7E4595;
 }

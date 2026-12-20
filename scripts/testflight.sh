@@ -11,8 +11,8 @@ xcodebuild -project LockIn.xcodeproj -scheme LockIn -configuration Release -dest
 grep -E "rror:|ARCHIVE|errSec" build/archive.log | sort -u | head -20
 grep -q "ARCHIVE SUCCEEDED" build/archive.log || exit 1
 manifests=$(find "$archive/Products/Applications/LockIn.app" -name PrivacyInfo.xcprivacy | wc -l | tr -d ' ')
-echo "privacy manifests: $manifests of 5"
-[ "$manifests" = 5 ] || exit 1
+echo "privacy manifests: $manifests of 6"
+[ "$manifests" = 6 ] || exit 1
 xcodebuild -exportArchive -archivePath "$archive" -exportPath build/testflight \
   -exportOptionsPlist Config/TestFlight.plist -allowProvisioningUpdates > build/upload.log 2>&1
 status=$?
